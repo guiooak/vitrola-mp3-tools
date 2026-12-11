@@ -1,0 +1,1096 @@
+{
+  "name": "Vitrola Mp3 Library Contract",
+  "version": "1.0.0",
+  "date": "2026-12-11",
+  "spec": "CONTRACT.md",
+  "locales": [
+    "en",
+    "pt-BR",
+    "es"
+  ],
+  "extensions": [
+    "mp3",
+    "m4a",
+    "m4b",
+    "aac",
+    "flac",
+    "ogg",
+    "oga",
+    "opus",
+    "wav",
+    "mka",
+    "amr",
+    "3gp"
+  ],
+  "extension_case": "lower",
+  "codecs": {
+    "lossless": [
+      "FLAC",
+      "ALAC",
+      "WAV"
+    ],
+    "lossy": [
+      "MP3",
+      "AAC",
+      "Vorbis",
+      "Opus"
+    ]
+  },
+  "quality_classes": {
+    "hi_res": "lossless and (bit_depth > 16 or sample_rate > 48000)",
+    "lossless": "lossless, not hi_res (also when bit depth and rate are unknown)",
+    "compressed": "lossy codec, or WAV holding a lossy codec"
+  },
+  "formats": [
+    {
+      "id": "mp3",
+      "extensions": [
+        "mp3"
+      ],
+      "tag_system": "id3v23",
+      "write": "full",
+      "app_reading": "verified"
+    },
+    {
+      "id": "flac",
+      "extensions": [
+        "flac"
+      ],
+      "tag_system": "vorbis_flac",
+      "write": "full",
+      "app_reading": "verified"
+    },
+    {
+      "id": "ogg",
+      "extensions": [
+        "ogg",
+        "oga"
+      ],
+      "tag_system": "vorbis_ogg",
+      "write": "full",
+      "app_reading": "verified"
+    },
+    {
+      "id": "opus",
+      "extensions": [
+        "opus"
+      ],
+      "tag_system": "vorbis_ogg",
+      "write": "full",
+      "app_reading": "verified"
+    },
+    {
+      "id": "mp4",
+      "extensions": [
+        "m4a",
+        "m4b",
+        "aac"
+      ],
+      "container_check": "ftyp box at offset 4",
+      "tag_system": "mp4",
+      "write": "full",
+      "app_reading": "verified"
+    },
+    {
+      "id": "wav",
+      "extensions": [
+        "wav"
+      ],
+      "tag_system": "wav",
+      "write": "best_effort",
+      "app_reading": "unverified"
+    },
+    {
+      "id": "mka",
+      "extensions": [
+        "mka"
+      ],
+      "tag_system": null,
+      "write": "none",
+      "app_reading": null
+    },
+    {
+      "id": "amr",
+      "extensions": [
+        "amr"
+      ],
+      "tag_system": null,
+      "write": "none",
+      "app_reading": null
+    },
+    {
+      "id": "3gp",
+      "extensions": [
+        "3gp"
+      ],
+      "tag_system": null,
+      "write": "none",
+      "app_reading": null
+    },
+    {
+      "id": "aac_adts",
+      "extensions": [
+        "aac"
+      ],
+      "container_check": "not an MP4 container",
+      "tag_system": null,
+      "write": "none",
+      "app_reading": null
+    }
+  ],
+  "report_only_policy": {
+    "tags": "untouched",
+    "folder_and_name": "standard",
+    "report": true,
+    "convert_to_mp3": "only with --convert and user confirmation"
+  },
+  "unsupported_formats_policy": {
+    "examples": [
+      "wma",
+      "aiff",
+      "ape",
+      "wv"
+    ],
+    "convert_to": "mp3 VBR LAME quality 2",
+    "requires_confirmation": true,
+    "check_duration": true,
+    "drm": "never changed, reported"
+  },
+  "fields": {
+    "title": {
+      "required": true,
+      "read_by": "android",
+      "fallback_in_app": "file base name"
+    },
+    "artist": {
+      "required": true,
+      "read_by": "android"
+    },
+    "album_artist": {
+      "required": true,
+      "read_by": "android",
+      "equals": "artist folder name after sanitize"
+    },
+    "album": {
+      "required": true,
+      "read_by": "android",
+      "without_year": true
+    },
+    "year": {
+      "required": "when_known",
+      "read_by": "app+android",
+      "format": "YYYY"
+    },
+    "track": {
+      "required": true,
+      "read_by": "android",
+      "format": "n/total",
+      "after_end_of_disc": "n"
+    },
+    "disc": {
+      "required": "multi_disc_only",
+      "read_by": "android",
+      "format": "d/total"
+    },
+    "genre": {
+      "required": true,
+      "read_by": "android+app",
+      "equals": "genre folder name"
+    },
+    "artist_country": {
+      "required": "when_known",
+      "read_by": "app"
+    },
+    "cover": {
+      "required": "when_album_has_cover",
+      "read_by": "android",
+      "mime": "image/jpeg",
+      "max_side_px": 500,
+      "picture_type": 3
+    },
+    "lyrics": {
+      "required": false,
+      "read_by": "app",
+      "preserve": true,
+      "never_add_from_outside": true
+    }
+  },
+  "one_value_per_field": true,
+  "text_encoding": {
+    "unicode_only": true,
+    "forbidden": [
+      "latin-1"
+    ]
+  },
+  "tag_systems": {
+    "id3v23": {
+      "version": 3,
+      "text_encoding": 1,
+      "id3v1": false,
+      "apev2": false,
+      "forbidden_frames": [
+        "TDRC",
+        "TDOR",
+        "TDRL",
+        "TDEN",
+        "TDTG",
+        "TIPL",
+        "TMCL",
+        "TSOA",
+        "TSOP",
+        "TSOT",
+        "TSST",
+        "TMOO",
+        "TPRO"
+      ],
+      "preserve": [
+        "USLT"
+      ],
+      "rewrite_others": true,
+      "map": {
+        "title": "TIT2",
+        "artist": "TPE1",
+        "album_artist": "TPE2",
+        "album": "TALB",
+        "year": "TYER",
+        "track": "TRCK",
+        "disc": "TPOS",
+        "genre": "TCON",
+        "artist_country": "TXXX:ARTISTCOUNTRY",
+        "cover": "APIC",
+        "lyrics": "USLT"
+      },
+      "cover": {
+        "picture_type": 3,
+        "mime": "image/jpeg",
+        "description": ""
+      }
+    },
+    "vorbis_flac": {
+      "preserve": [
+        "LYRICS",
+        "UNSYNCEDLYRICS",
+        "ISRC",
+        "COMPOSER",
+        "COPYRIGHT"
+      ],
+      "rewrite_others": true,
+      "streaminfo_md5_unchanged": true,
+      "map": {
+        "title": "TITLE",
+        "artist": "ARTIST",
+        "album_artist": "ALBUMARTIST",
+        "album": "ALBUM",
+        "year": "DATE",
+        "track": [
+          "TRACKNUMBER",
+          "TRACKTOTAL"
+        ],
+        "disc": [
+          "DISCNUMBER",
+          "DISCTOTAL"
+        ],
+        "genre": "GENRE",
+        "artist_country": "ARTISTCOUNTRY",
+        "cover": "PICTURE block",
+        "lyrics": [
+          "LYRICS",
+          "UNSYNCEDLYRICS"
+        ]
+      },
+      "cover": {
+        "picture_type": 3,
+        "mime": "image/jpeg"
+      }
+    },
+    "vorbis_ogg": {
+      "preserve": [
+        "LYRICS",
+        "UNSYNCEDLYRICS",
+        "ISRC",
+        "COMPOSER",
+        "COPYRIGHT"
+      ],
+      "rewrite_others": true,
+      "map": {
+        "title": "TITLE",
+        "artist": "ARTIST",
+        "album_artist": "ALBUMARTIST",
+        "album": "ALBUM",
+        "year": "DATE",
+        "track": [
+          "TRACKNUMBER",
+          "TRACKTOTAL"
+        ],
+        "disc": [
+          "DISCNUMBER",
+          "DISCTOTAL"
+        ],
+        "genre": "GENRE",
+        "artist_country": "ARTISTCOUNTRY",
+        "cover": "METADATA_BLOCK_PICTURE",
+        "lyrics": [
+          "LYRICS",
+          "UNSYNCEDLYRICS"
+        ]
+      },
+      "cover": {
+        "picture_type": 3,
+        "mime": "image/jpeg"
+      }
+    },
+    "mp4": {
+      "text_encoding": "utf-8",
+      "preserve": [
+        "©lyr"
+      ],
+      "rewrite_others": true,
+      "forbidden_atoms": [
+        "gnre"
+      ],
+      "map": {
+        "title": "©nam",
+        "artist": "©ART",
+        "album_artist": "aART",
+        "album": "©alb",
+        "year": "©day",
+        "track": "trkn",
+        "disc": "disk",
+        "genre": "©gen",
+        "artist_country": "----:com.apple.iTunes:ARTISTCOUNTRY",
+        "cover": "covr",
+        "lyrics": "©lyr"
+      },
+      "track_total_after_end_of_disc": 0
+    },
+    "wav": {
+      "chunks": [
+        "id3 ",
+        "LIST/INFO"
+      ],
+      "id3_chunk": "same as id3v23",
+      "audio_chunks_unchanged": [
+        "fmt ",
+        "data"
+      ],
+      "info_map": {
+        "title": "INAM",
+        "artist": "IART",
+        "album": "IPRD",
+        "year": "ICRD",
+        "genre": "IGNR",
+        "track": "ITRK"
+      },
+      "info_encoding": "utf-8"
+    }
+  },
+  "app_year_reading": {
+    "order": [
+      "header: ID3 TDRC, TYER, TORY, TDOR (v2.2: TYE, TOR); Vorbis DATE, ORIGINALDATE, YEAR",
+      "android year",
+      "android date",
+      "album folder: '(YYYY) ' prefix or ' (YYYY)' suffix"
+    ],
+    "min": 1000,
+    "max": "current year + 1",
+    "rejected": [
+      1904
+    ]
+  },
+  "artist_country": {
+    "tag": "ARTISTCOUNTRY",
+    "values": "ISO 3166-1 alpha-2, uppercase",
+    "extra": [
+      "XW",
+      "XE"
+    ],
+    "source": "MusicBrainz artist country or area",
+    "guess": false,
+    "same_for_all_tracks_of_artist": true,
+    "compilations": "track artist's country"
+  },
+  "layout": {
+    "path": "{genre}/{album_artist}/{album_folder}/{file}",
+    "album_folder_with_year": "({year}) {album}",
+    "album_folder_without_year": "{album}",
+    "loose_and_home_compilations_have_year": false,
+    "disc_subfolders": false,
+    "file": "{artist} - {track:NN} - {title}{ext}",
+    "file_multi_disc": "{artist} - {disc}-{track:NN} - {title}{ext}",
+    "track_digits": 2,
+    "track_digits_when_folder_has_at_least_100": 3,
+    "duplicate_name_suffix": " ({n})",
+    "duplicate_name_suffix_start": 2,
+    "artist_folder_one_genre_only": true,
+    "various_artists_per_genre": true,
+    "collaboration_separator": " & ",
+    "music_folders_contain_only": [
+      "audio",
+      "lyrics with same base name",
+      "cover.jpg",
+      "folder.jpg",
+      "booklet folder"
+    ],
+    "not_copied_examples": [
+      ".m3u",
+      ".pla",
+      ".nfo",
+      ".url",
+      ".ini",
+      "Thumbs.db",
+      ".bak"
+    ],
+    "working_files_outside_library_root": true
+  },
+  "sanitize": {
+    "steps": [
+      {
+        "replace": "/",
+        "with": "-"
+      },
+      {
+        "replace": "\\",
+        "with": "-"
+      },
+      {
+        "replace": ": ",
+        "with": " - "
+      },
+      {
+        "replace": ":",
+        "with": "-"
+      },
+      {
+        "remove": "?\"*<>|"
+      },
+      {
+        "replace": "’",
+        "with": "'"
+      },
+      {
+        "replace": "…",
+        "with": "..."
+      },
+      {
+        "remove_control_chars": true
+      },
+      {
+        "collapse_spaces": true
+      },
+      {
+        "strip_trailing": ". "
+      },
+      {
+        "max_length": 150,
+        "cut_at_word_boundary": true
+      }
+    ],
+    "applies_to": [
+      "folder names",
+      "file names"
+    ],
+    "tags_keep_original_text": true
+  },
+  "album_identity": {
+    "key": "normalize(album_artist or artist) + '|' + normalize(album)",
+    "year_in_key": false,
+    "same_album_artist_and_album_on_all_tracks": true,
+    "distinct_titles_per_album_artist": true
+  },
+  "track_order": [
+    "disc (none = 1)",
+    "track (none = last; 0 = none)",
+    "normalized file name"
+  ],
+  "normalization": {
+    "steps": [
+      "NFD",
+      "remove combining marks",
+      "lowercase",
+      "trim",
+      "collapse whitespace"
+    ]
+  },
+  "genre_rules": {
+    "closed_list": true,
+    "count": 26,
+    "one_per_artist": true,
+    "tag_equals_folder": true,
+    "forbidden_chars": [
+      "/",
+      ";",
+      ",",
+      "\u0000"
+    ],
+    "numeric_codes": false,
+    "leading_underscore": false,
+    "unique_after_normalization": true,
+    "compilations": "predominant genre, in its various_artists folder",
+    "new_genre": "only with user approval, recorded in the report",
+    "app_hides_below_songs": 3,
+    "target_tracks": [
+      50,
+      2000
+    ],
+    "routing": [
+      {
+        "music": "country",
+        "to": "folk"
+      },
+      {
+        "music": "reggaeton and other Latin pop",
+        "to": "world-music"
+      },
+      {
+        "music": "classic seresta and bolero singers",
+        "to": "mpb"
+      },
+      {
+        "music": "keyboard-led seresta",
+        "to": "brega"
+      }
+    ],
+    "choice_order": [
+      "user genre table",
+      "skill example table",
+      "MusicBrainz genres and tags via keyword table",
+      "agent judgment from definitions"
+    ],
+    "app_reading": {
+      "split_on": [
+        "\u0000",
+        ";",
+        "/"
+      ],
+      "first_usable_value": true,
+      "id3v1_codes": "mapped",
+      "folder_fallback": "folder right above the artist folder, strictly inside the library root"
+    }
+  },
+  "genres": [
+    {
+      "id": "classic-rock",
+      "names": {
+        "en": "Classic Rock",
+        "pt-BR": "Rock Clássico",
+        "es": "Rock Clásico"
+      },
+      "definition": "Rock of the 1950s to 1970s and its central names, solo careers included"
+    },
+    {
+      "id": "hard-rock",
+      "names": {
+        "en": "Hard Rock",
+        "pt-BR": "Hard Rock",
+        "es": "Hard Rock"
+      },
+      "definition": "Heavy, riff-driven rock that is not metal"
+    },
+    {
+      "id": "heavy-metal",
+      "names": {
+        "en": "Heavy Metal",
+        "pt-BR": "Heavy Metal",
+        "es": "Heavy Metal"
+      },
+      "definition": "Traditional metal, thrash, nu metal, sludge"
+    },
+    {
+      "id": "melodic-metal",
+      "names": {
+        "en": "Melodic Metal",
+        "pt-BR": "Metal Melódico",
+        "es": "Metal Melódico"
+      },
+      "definition": "Power metal and symphonic metal"
+    },
+    {
+      "id": "progressive-rock",
+      "names": {
+        "en": "Progressive Rock",
+        "pt-BR": "Rock Progressivo",
+        "es": "Rock Progresivo"
+      },
+      "definition": "Classic progressive rock and progressive metal"
+    },
+    {
+      "id": "alternative-rock",
+      "names": {
+        "en": "Alternative Rock",
+        "pt-BR": "Rock Alternativo",
+        "es": "Rock Alternativo"
+      },
+      "definition": "Alternative rock, grunge, post-punk and Britpop (1980s to 2000s)"
+    },
+    {
+      "id": "indie-rock",
+      "names": {
+        "en": "Indie Rock",
+        "pt-BR": "Indie Rock",
+        "es": "Indie Rock"
+      },
+      "definition": "Indie and garage rock from the 2000s on"
+    },
+    {
+      "id": "pop-rock",
+      "names": {
+        "en": "Pop Rock",
+        "pt-BR": "Pop Rock",
+        "es": "Pop Rock"
+      },
+      "definition": "Melodic, radio-friendly rock from outside Brazil"
+    },
+    {
+      "id": "brazilian-rock",
+      "names": {
+        "en": "Brazilian Rock",
+        "pt-BR": "Rock Brasileiro",
+        "es": "Rock Brasileño"
+      },
+      "definition": "Brazilian rock, from the rawest to manguebeat"
+    },
+    {
+      "id": "brazilian-pop-rock",
+      "names": {
+        "en": "Brazilian Pop Rock",
+        "pt-BR": "Pop Rock Brasileiro",
+        "es": "Pop Rock Brasileño"
+      },
+      "definition": "Melodic, radio-friendly Brazilian rock"
+    },
+    {
+      "id": "pop",
+      "names": {
+        "en": "Pop",
+        "pt-BR": "Pop",
+        "es": "Pop"
+      },
+      "definition": "Pop from any country without the guitar at its center"
+    },
+    {
+      "id": "mpb",
+      "names": {
+        "en": "MPB",
+        "pt-BR": "MPB",
+        "es": "MPB"
+      },
+      "definition": "Brazilian popular music (música popular brasileira), Northeastern singer-songwriters included"
+    },
+    {
+      "id": "bossa-nova",
+      "names": {
+        "en": "Bossa Nova",
+        "pt-BR": "Bossa Nova",
+        "es": "Bossa Nova"
+      },
+      "definition": "Bossa nova"
+    },
+    {
+      "id": "samba",
+      "names": {
+        "en": "Samba",
+        "pt-BR": "Samba",
+        "es": "Samba"
+      },
+      "definition": "Samba and pagode"
+    },
+    {
+      "id": "forro",
+      "names": {
+        "en": "Forró",
+        "pt-BR": "Forró",
+        "es": "Forró"
+      },
+      "definition": "Forró"
+    },
+    {
+      "id": "brega",
+      "names": {
+        "en": "Brega",
+        "pt-BR": "Brega",
+        "es": "Brega"
+      },
+      "definition": "Brega, arrocha, and keyboard-led seresta (\"teclados\")"
+    },
+    {
+      "id": "axe",
+      "names": {
+        "en": "Axé",
+        "pt-BR": "Axé",
+        "es": "Axé"
+      },
+      "definition": "Axé"
+    },
+    {
+      "id": "sertanejo",
+      "names": {
+        "en": "Sertanejo",
+        "pt-BR": "Sertanejo",
+        "es": "Sertanejo"
+      },
+      "definition": "Sertanejo and caipira music"
+    },
+    {
+      "id": "rap",
+      "names": {
+        "en": "Rap",
+        "pt-BR": "Rap",
+        "es": "Rap"
+      },
+      "definition": "Rap and hip hop"
+    },
+    {
+      "id": "folk",
+      "names": {
+        "en": "Folk",
+        "pt-BR": "Folk",
+        "es": "Folk"
+      },
+      "definition": "Folk and acoustic singer-songwriters"
+    },
+    {
+      "id": "electronic",
+      "names": {
+        "en": "Electronic",
+        "pt-BR": "Eletrônica",
+        "es": "Electrónica"
+      },
+      "definition": "Electronic music, electro swing included"
+    },
+    {
+      "id": "blues",
+      "names": {
+        "en": "Blues",
+        "pt-BR": "Blues",
+        "es": "Blues"
+      },
+      "definition": "Blues"
+    },
+    {
+      "id": "reggae",
+      "names": {
+        "en": "Reggae",
+        "pt-BR": "Reggae",
+        "es": "Reggae"
+      },
+      "definition": "Reggae"
+    },
+    {
+      "id": "world-music",
+      "names": {
+        "en": "World Music",
+        "pt-BR": "Música do Mundo",
+        "es": "Música del Mundo"
+      },
+      "definition": "Regional music of other countries"
+    },
+    {
+      "id": "classical",
+      "names": {
+        "en": "Classical",
+        "pt-BR": "Clássica",
+        "es": "Clásica"
+      },
+      "definition": "Classical music, classical guitar, string quartets"
+    },
+    {
+      "id": "soundtrack",
+      "names": {
+        "en": "Soundtrack",
+        "pt-BR": "Trilha Sonora",
+        "es": "Banda Sonora"
+      },
+      "definition": "Soundtracks of games, films and series"
+    }
+  ],
+  "fixed_names": {
+    "various_artists": {
+      "en": "Various Artists",
+      "pt-BR": "Vários Artistas",
+      "es": "Varios Artistas",
+      "use": "Album artist and artist folder of a compilation of several artists"
+    },
+    "loose_tracks": {
+      "en": "Loose Tracks",
+      "pt-BR": "Avulsas",
+      "es": "Canciones Sueltas",
+      "use": "Album and album folder of loose tracks with no album"
+    },
+    "compilation": {
+      "en": "Compilation",
+      "pt-BR": "Coletânea",
+      "es": "Recopilación",
+      "use": "Album and album folder of a home-made compilation without a name"
+    },
+    "unidentified": {
+      "en": "Unidentified",
+      "pt-BR": "Não Identificada",
+      "es": "No Identificada",
+      "use": "Title of a track that couldn't be identified"
+    },
+    "booklet_folder": {
+      "en": "Booklet",
+      "pt-BR": "Encarte",
+      "es": "Encarte",
+      "use": "Subfolder of the album folder for booklet scans"
+    },
+    "lyrics_conflict_suffix": {
+      "en": " (lyrics 2)",
+      "pt-BR": " (letra 2)",
+      "es": " (letra 2)",
+      "use": "Added to a lyrics file's base name when a different one already has the target name; `2` counts up"
+    },
+    "copy_suffix": {
+      "en": " (copy 2)",
+      "pt-BR": " (cópia 2)",
+      "es": " (copia 2)",
+      "use": "Added to the album tag and album folder of a second copy of the same album; `2` counts up"
+    }
+  },
+  "locale_neutral_names": {
+    "bootleg_suffix": "(bootleg)",
+    "duplicate_name_suffix": " (2)"
+  },
+  "locale_rule": {
+    "detect": [
+      "language the user writes in",
+      "system LANG"
+    ],
+    "explicit_request_wins": true,
+    "applies_to": [
+      "messages",
+      "plan",
+      "report",
+      "genre names",
+      "fixed names"
+    ],
+    "never_translated": [
+      "artist names",
+      "album titles",
+      "track titles",
+      "country codes",
+      "technical files"
+    ],
+    "other_languages": "agent translates from en, user approves in the plan, stored in the state file"
+  },
+  "state_file": {
+    "name": ".vitrola-organizer.json",
+    "location": "library root",
+    "required_keys": [
+      "contract_version",
+      "locale",
+      "names"
+    ],
+    "ignored_by_app": true
+  },
+  "images": {
+    "app_pick": [
+      "folder.jpg|folder.jpeg|folder.png (any case, jpg first)",
+      "the only image in the folder",
+      "none"
+    ],
+    "image_extensions": [
+      "jpg",
+      "jpeg",
+      "png"
+    ],
+    "album_fallbacks": [
+      "folder image",
+      "embedded cover",
+      "generated cover"
+    ],
+    "artist_fallbacks": [
+      "folder image",
+      "first album cover in a circle"
+    ],
+    "album_image": {
+      "name": "cover.jpg",
+      "format": "jpeg",
+      "max_side_px": 500,
+      "only_image_at_top_level": true,
+      "embed_in_tracks": true
+    },
+    "artist_image": {
+      "name": "folder.jpg",
+      "format": "jpeg",
+      "max_side_px": 500
+    },
+    "sources": [
+      "image in the album folder (not small variants)",
+      "embedded cover >= 200 px",
+      "image supplied by the user"
+    ],
+    "download": false,
+    "compilation_cover": {
+      "predominant_share": 0.6,
+      "or_fewer_distinct_than": 4,
+      "else": "2x2 mosaic of the 4 most common"
+    },
+    "artist_photo": [
+      "only album's cover",
+      "2x2 mosaic of local album covers",
+      "image supplied by the user"
+    ],
+    "missing": "left without image and reported",
+    "generic_images": "rejected; contact sheet for user review"
+  },
+  "lyrics": {
+    "app_order": [
+      "<base>.lrc",
+      "<base>.txt",
+      "embedded (USLT, LYRICS/UNSYNCEDLYRICS, ©lyr)",
+      "none"
+    ],
+    "match": "same base name, case-insensitive",
+    "app_encoding": "utf-8 (BOM ignored), else windows-1252",
+    "standard": {
+      "base_name": "exactly the audio file's",
+      "extension_case": "lower",
+      "encoding": "utf-8",
+      "bom": false,
+      "follows_audio": [
+        "copy",
+        "move",
+        "rename",
+        "trash"
+      ],
+      "conflict": "lyrics_conflict_suffix",
+      "orphans": false,
+      "embedded_removed": false,
+      "download": false
+    }
+  },
+  "checklist": [
+    {
+      "id": 1,
+      "group": "Files and names",
+      "rule": "Every audio file has one of the 12 extensions (3.1), in lowercase."
+    },
+    {
+      "id": 2,
+      "group": "Files and names",
+      "rule": "Every audio file is at `<Genre>/<Album artist>/<Album folder>/` with no deeper level (5.1)."
+    },
+    {
+      "id": 3,
+      "group": "Files and names",
+      "rule": "File names follow 5.3 and 5.4; the number in the name equals the track tag and, on multi-disc albums, the disc equals the disc tag."
+    },
+    {
+      "id": 4,
+      "group": "Files and names",
+      "rule": "No two tracks in a folder have the same disc and track number, except identical copies marked with ` (2)`."
+    },
+    {
+      "id": 5,
+      "group": "Files and names",
+      "rule": "No audio file is outside the library structure inside the library root (working files are outside it, 5.2)."
+    },
+    {
+      "id": 6,
+      "group": "Tags",
+      "rule": "Title, artist, album artist, album, track and genre are present; the cover is present when the album has one."
+    },
+    {
+      "id": 7,
+      "group": "Tags",
+      "rule": "MP3: ID3v2.3, UTF-16 text, no ID3v1, the year in `TYER`, no v2.4-only frame (4.2)."
+    },
+    {
+      "id": 8,
+      "group": "Tags",
+      "rule": "No text stored as Latin-1."
+    },
+    {
+      "id": 9,
+      "group": "Tags",
+      "rule": "The album artist equals the artist folder's name (after 5.4), and is the same on every track of the album."
+    },
+    {
+      "id": 10,
+      "group": "Tags",
+      "rule": "In a `(YYYY) Album` folder, every track's year is `YYYY`. Tracks without a year only where it is unknown, and listed in the report."
+    },
+    {
+      "id": 11,
+      "group": "Tags",
+      "rule": "Artist country, when present, is valid (4.7) and the same on every track of a track artist."
+    },
+    {
+      "id": 12,
+      "group": "Tags",
+      "rule": "FLAC: the `STREAMINFO` MD5 is unchanged. Every format: the audio data's hash is unchanged."
+    },
+    {
+      "id": 13,
+      "group": "Genres",
+      "rule": "The genre tag equals the genre folder's name, with one value and no forbidden character (6.2)."
+    },
+    {
+      "id": 14,
+      "group": "Genres",
+      "rule": "Every album artist (except \"Various Artists\") is in one genre only."
+    },
+    {
+      "id": 15,
+      "group": "Genres",
+      "rule": "No two genre names are equal in normalized form; none starts with `_`."
+    },
+    {
+      "id": 16,
+      "group": "Genres",
+      "rule": "Every genre with fewer than 3 tracks is reported."
+    },
+    {
+      "id": 17,
+      "group": "Images",
+      "rule": "Every album folder with a cover has exactly one image at its top level, `cover.jpg`, at most 500 px."
+    },
+    {
+      "id": 18,
+      "group": "Images",
+      "rule": "Every artist folder with a photo has `folder.jpg`, at most 500 px."
+    },
+    {
+      "id": 19,
+      "group": "Images",
+      "rule": "Every album or artist folder without an image is listed in the report."
+    },
+    {
+      "id": 20,
+      "group": "Images",
+      "rule": "No generic image as a cover or photo, in folders or embedded."
+    },
+    {
+      "id": 21,
+      "group": "Lyrics",
+      "rule": "No orphan `.lrc`/`.txt`; all in UTF-8."
+    },
+    {
+      "id": 22,
+      "group": "Lyrics",
+      "rule": "No embedded lyrics were removed."
+    },
+    {
+      "id": 23,
+      "group": "Report-only and unverified formats",
+      "rule": "Every report-only file (3.3) is in the standard folder and name, and listed in the report; every WAV file is listed with the note that its tags are unverified in the app."
+    }
+  ],
+  "data_sources": {
+    "musicbrainz": {
+      "url": "https://musicbrainz.org",
+      "core_data_license": "CC0",
+      "genres_tags_license": "CC BY-NC-SA 3.0",
+      "rate_limit_per_second": 1,
+      "user_agent_with_contact": true,
+      "local_cache": true,
+      "redistributed": false
+    }
+  },
+  "never_downloads": [
+    "music",
+    "lyrics",
+    "images"
+  ]
+}
