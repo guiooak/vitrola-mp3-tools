@@ -1,0 +1,214 @@
+{
+  "locale": "en",
+  "language": "English",
+  "community": false,
+  "contract_version": "1.0.0",
+  "genres": {
+    "classic-rock": {
+      "name": "Classic Rock",
+      "definition": "Rock of the 1950s to 1970s and its central names, solo careers included"
+    },
+    "hard-rock": {
+      "name": "Hard Rock",
+      "definition": "Heavy, riff-driven rock that is not metal"
+    },
+    "heavy-metal": {
+      "name": "Heavy Metal",
+      "definition": "Traditional metal, thrash, nu metal, sludge"
+    },
+    "melodic-metal": {
+      "name": "Melodic Metal",
+      "definition": "Power metal and symphonic metal"
+    },
+    "progressive-rock": {
+      "name": "Progressive Rock",
+      "definition": "Classic progressive rock and progressive metal"
+    },
+    "alternative-rock": {
+      "name": "Alternative Rock",
+      "definition": "Alternative rock, grunge, post-punk and Britpop (1980s to 2000s)"
+    },
+    "indie-rock": {
+      "name": "Indie Rock",
+      "definition": "Indie and garage rock from the 2000s on"
+    },
+    "pop-rock": {
+      "name": "Pop Rock",
+      "definition": "Melodic, radio-friendly rock from outside Brazil"
+    },
+    "brazilian-rock": {
+      "name": "Brazilian Rock",
+      "definition": "Brazilian rock, from the rawest to manguebeat"
+    },
+    "brazilian-pop-rock": {
+      "name": "Brazilian Pop Rock",
+      "definition": "Melodic, radio-friendly Brazilian rock"
+    },
+    "pop": {
+      "name": "Pop",
+      "definition": "Pop from any country without the guitar at its center"
+    },
+    "mpb": {
+      "name": "MPB",
+      "definition": "Brazilian popular music (música popular brasileira), Northeastern singer-songwriters included"
+    },
+    "bossa-nova": {
+      "name": "Bossa Nova",
+      "definition": "Bossa nova"
+    },
+    "samba": {
+      "name": "Samba",
+      "definition": "Samba and pagode"
+    },
+    "forro": {
+      "name": "Forró",
+      "definition": "Forró"
+    },
+    "brega": {
+      "name": "Brega",
+      "definition": "Brega, arrocha, and keyboard-led seresta (\"teclados\")"
+    },
+    "axe": {
+      "name": "Axé",
+      "definition": "Axé"
+    },
+    "sertanejo": {
+      "name": "Sertanejo",
+      "definition": "Sertanejo and caipira music"
+    },
+    "rap": {
+      "name": "Rap",
+      "definition": "Rap and hip hop"
+    },
+    "folk": {
+      "name": "Folk",
+      "definition": "Folk and acoustic singer-songwriters"
+    },
+    "electronic": {
+      "name": "Electronic",
+      "definition": "Electronic music, electro swing included"
+    },
+    "blues": {
+      "name": "Blues",
+      "definition": "Blues"
+    },
+    "reggae": {
+      "name": "Reggae",
+      "definition": "Reggae"
+    },
+    "world-music": {
+      "name": "World Music",
+      "definition": "Regional music of other countries"
+    },
+    "classical": {
+      "name": "Classical",
+      "definition": "Classical music, classical guitar, string quartets"
+    },
+    "soundtrack": {
+      "name": "Soundtrack",
+      "definition": "Soundtracks of games, films and series"
+    }
+  },
+  "fixed_names": {
+    "various_artists": "Various Artists",
+    "loose_tracks": "Loose Tracks",
+    "compilation": "Compilation",
+    "unidentified": "Unidentified",
+    "booklet_folder": "Booklet",
+    "lyrics_conflict_suffix": " (lyrics 2)",
+    "copy_suffix": " (copy 2)"
+  },
+  "report": {
+    "title": "Music library report",
+    "generated": "Made on {date} for the library {library}.",
+    "section_result": "Result",
+    "tracks_albums": "{tracks} tracks, {albums} albums, {artists} artists, {genres} genres.",
+    "actions": "Copied: {copy}. Moved: {move}. Tags written: {tags}. Unchanged or skipped: {skip}.",
+    "verify_clean": "Verification: the library passes every item of the checklist.",
+    "verify_failures": "Verification: {failures} problems still to fix (details in verify.json).",
+    "verify_missing": "Verification: not run yet.",
+    "section_genres": "Genres",
+    "genre_row": "{genre}: {count} tracks",
+    "small_genre": "{genre} has only {count} tracks. The app hides genres with fewer than 3 songs; you may merge it into the nearest genre.",
+    "new_genre": "New genre approved by you: {genre} (first used for {artist}).",
+    "genre_decisions_intro": "Genres chosen with less than full certainty (you can change them with a genre table):",
+    "genre_decision": "{artist}: {genre} ({source}, {confidence} confidence)",
+    "section_audio": "Audio",
+    "format_row": "{format}: {count} tracks",
+    "quality": "Albums by audio quality: Hi-Res {hi_res}, Lossless {lossless}, Compressed {compressed}.",
+    "section_artwork": "Covers and artist images",
+    "no_cover": "Albums without a cover: {count}. You can add an image of your own to these folders and run artwork again.",
+    "no_photo": "Artists without an image: {count}.",
+    "mosaics": "Mosaics made from your covers: {count}.",
+    "rejected": "Images rejected as generic or unusable: {count}.",
+    "artwork_missing": "The artwork step was not run.",
+    "section_lyrics": "Lyrics",
+    "lyrics_counts": "Lyrics files placed next to their songs: {count}. Converted to UTF-8: {converted}. Conflicts (kept with a suffix): {conflicts}. Without a matching song: {orphans}.",
+    "section_years": "Years",
+    "no_year": "Tracks without a year: {count} (see file-map.csv).",
+    "years_fixed": "Years left empty because they made no sense: {count}.",
+    "section_uncertain": "Uncertain points",
+    "see_file": "Details in {file}.",
+    "section_left_out": "Left out",
+    "report_only": "Files whose tags can't be written (MKA, AMR, 3GP, raw AAC): {count}. They are in the right folder with the right name; their tags were not changed.",
+    "wav_note": "WAV files: {count}. Their tags were written, but the app may not show them yet.",
+    "section_duplicates": "Duplicates",
+    "section_undo": "How to undo",
+    "undo_text": "Every change is logged in {log}. To undo all of them, run this command from the skill folder:",
+    "section_credits": "Data source and credits",
+    "credits": "Metadata from MusicBrainz (https://musicbrainz.org), by the MetaBrainz Foundation. Core data is CC0; genres and tags are CC BY-NC-SA 3.0, used here for a personal, non-commercial library. You can support or contribute to MusicBrainz at https://metabrainz.org.",
+    "section_cost": "Cost",
+    "time_spent": "Time spent: {time}.",
+    "tokens": "Tokens used: {tokens}.",
+    "tokens_unknown": "Tokens used: not shown by this environment.",
+    "none": "None.",
+    "uncertain_artist_not_found": "artists not found in MusicBrainz",
+    "uncertain_album_below_70": "albums whose best match had less than 70 % of the tracks",
+    "uncertain_album_not_matched": "albums not found in MusicBrainz",
+    "uncertain_track_not_matched": "tracks not found in MusicBrainz",
+    "uncertain_duration_only_match": "tracks matched by duration only",
+    "uncertain_year_before_career": "years before the artist's career",
+    "uncertain_genre_to_check": "genres to check",
+    "uncertain_wrong_extension": "files whose content didn't match their extension",
+    "reasons": {
+      "empty": "empty file (only zeros)",
+      "archive": "an archive with a music extension",
+      "not_audio": "not audio",
+      "unsupported_format": "a format the app doesn't accept",
+      "drm": "protected by DRM (left untouched)",
+      "no_audio_data": "no audio data found",
+      "not_music": "not music",
+      "orphan_lyrics": "lyrics without a matching song",
+      "not_lyrics": "text file that isn't lyrics",
+      "no_artist": "no artist: needs your help",
+      "report_only": "tags can't be written (report-only format)",
+      "converted": "converted to MP3 (the original stays where it was)"
+    },
+    "duplicate_types": {
+      "identical copy": "identical copy",
+      "probably the same recording": "probably the same recording",
+      "another version": "another version",
+      "replaced by a better copy": "replaced by a better copy"
+    },
+    "csv": {
+      "source": "source",
+      "destination": "destination",
+      "title": "title",
+      "artist": "artist",
+      "album_artist": "album artist",
+      "album": "album",
+      "year": "year",
+      "track": "track",
+      "disc": "disc",
+      "genre": "genre",
+      "country": "country",
+      "title_source": "title source",
+      "type": "type",
+      "file": "file",
+      "other_file": "other file",
+      "reason": "reason",
+      "item": "item",
+      "detail": "detail"
+    }
+  }
+}

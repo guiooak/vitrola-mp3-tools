@@ -1,0 +1,40 @@
+# Mp3 Collection Organizer: example settings.
+#
+# Copy this file, fill in what you need, and pass it with --config:
+#   python scripts/mco.py plan --work <work folder> --config my-settings.yaml
+# An option given on the command line wins over the same option here.
+# The library standard itself (folders, names, the 26 genres, tags) is fixed by the contract
+# (contract/CONTRACT.md) and is not configurable.
+
+# The folder with the music to organize.
+source: "/path/to/my/music"
+
+# The new, organized library (the folder you will choose in the app).
+# Leave it out and set in_place: true to organize the source folder itself.
+library: "/path/to/organized-library"
+in_place: false
+
+# Your email or web page, sent only in the User-Agent of MusicBrainz requests.
+# Without it, the skill uses a generic contact and waits longer between requests.
+contact: "you@example.com"
+
+# Language of the fixed names (genres, "Various Artists"...) and of the report:
+# en, pt-BR, es, or another language code (the agent then translates the names for your approval).
+# Leave it out to use the system language.
+locale: en
+
+# Convert formats the app doesn't accept (WMA, AIFF, APE...) and report-only formats
+# (MKA, AMR, 3GP, raw AAC) to MP3. Needs ffmpeg. Files with DRM are never converted.
+convert: false
+
+# Your own artist-to-genre choices: a CSV with "artist;genre" lines (genre id or name).
+# They win over every other way of choosing a genre.
+# genre_table: "/path/to/my-genres.csv"
+
+# A folder of your own images, matched by artist and album name ("Example Band - First Album.jpg",
+# "Example Band.jpg"). Nothing is ever downloaded.
+# images_dir: "/path/to/my-images"
+
+# One image of yours for one album or artist folder (path inside the library, then "=" and the file).
+# image:
+#   - "Classic Rock/Example Band/(1998) First Album=/path/to/scan.jpg"
