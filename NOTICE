@@ -1,0 +1,55 @@
+Vitrola Mp3 Tools
+Copyright (c) 2026 Vitrola Mp3 Tools contributors
+Licensed under the MIT License (see LICENSE).
+
+All code and texts in this repository are original. The repository contains no
+audio, lyrics, cover art, photos, or third-party data. Tests generate their audio
+(tones and silence) and images (solid colors) at run time, and use fictitious
+artists, albums and lyrics.
+
+-------------------------------------------------------------------------------
+Third-party software (not included; installed separately by the user)
+-------------------------------------------------------------------------------
+
+The scripts in skill/mp3-collection-organizer/scripts/ import these packages,
+which the user installs with pip (scripts/requirements.txt). They are not
+bundled, copied or modified here.
+
+- mutagen (https://github.com/quodlibet/mutagen)
+  License: GNU General Public License, version 2 or later (GPL-2.0-or-later).
+
+- Pillow (https://python-pillow.org)
+  License: MIT-CMU (the "HPND"-style Pillow license).
+
+Optional:
+
+- FFmpeg (https://ffmpeg.org), used only when the user asks to convert formats
+  and by the test suite to generate synthetic audio. Called as an external
+  program; licensed under the LGPL 2.1 or later, or the GPL, depending on the
+  build.
+
+-------------------------------------------------------------------------------
+Data sources
+-------------------------------------------------------------------------------
+
+- MusicBrainz (https://musicbrainz.org), by the MetaBrainz Foundation
+  (https://metabrainz.org), is the only metadata source. The skill queries the
+  MusicBrainz API on the user's own machine, for the user's own non-commercial
+  library, at most 1 request per second, with a User-Agent that names the skill
+  and the user's contact, and a local cache.
+  - Core data (artists, releases, recordings, dates, countries): CC0 1.0
+    (https://creativecommons.org/publicdomain/zero/1.0/).
+  - Genres and tags (supplementary data): CC BY-NC-SA 3.0
+    (https://creativecommons.org/licenses/by-nc-sa/3.0/).
+  - Data license: https://musicbrainz.org/doc/About/Data_License
+  This repository stores and redistributes no MusicBrainz data. The table of
+  keywords that maps MusicBrainz genres and tags to the 26 genres of the
+  library standard is original text.
+
+-------------------------------------------------------------------------------
+Trademarks
+-------------------------------------------------------------------------------
+
+Vitrola Mp3 is the name of the app this library standard was made for. Names of
+AI tools in the documentation are used only to say where each adapter goes;
+they belong to their owners, and this project is not affiliated with them.
