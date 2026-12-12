@@ -87,7 +87,7 @@ Ask for, or confirm, in one short message:
 
 Check the requirements: Python 3.10 or newer, and the packages in `scripts/requirements.txt` (`mutagen`, `Pillow`). Offer the install command; don't install without asking.
 
-The **work folder** (plan, cache, logs, tag backups) must be **outside** the destination library: the app scans every subfolder, hidden ones included.
+The **work folder** (plan, cache, logs, tag backups) must be **outside** the destination library: the app scans every subfolder, hidden ones included. If the person has no preference, propose a folder next to the destination (for example `<destination>-work`). Give the scripts absolute paths, since they run from the skill folder.
 
 ---
 
@@ -117,7 +117,7 @@ Without `--apply`, steps 4, 5, 6 and `undo` only print what they would do.
 
 Stop and wait for the person at each of these points. Keep each message short and in plain words.
 
-1. **After `inventory`:** what was found (counts by format, problems found), and anything that needs a decision now (formats the app doesn't accept, DRM files, empty files).
+1. **After `inventory`:** what was found (counts by format, problems found), and anything that needs a decision now (formats the app doesn't accept, DRM files, empty files, files whose content isn't what their extension says, such as an archive named `.mp3`). Files that aren't audio are never organized as music: they are left out and listed in the report.
 2. **After `plan`, before any `--apply`:**
    - a summary: how many albums, artists and genres; what will be renamed, moved, retagged;
    - **the genre decisions**, with the ambiguous artists listed for the person to pick (reference `genres-and-country.md`);
@@ -187,6 +187,12 @@ In a chat without file access, you can still help:
 - review a listing or a CSV the person pastes, and say what to change;
 - help choose genres for their artists, with the definitions;
 - write the rename and tag plan as a table for them to apply with a tagging program they trust.
+
+Sections 3, 4 and 6 describe the scripts; in a chat, use their rules but not their commands. For a plan, use one row
+per file with these columns: original name, destination folder, new file name, title, artist, album artist, album,
+year, track (`n/total`), disc (multi-disc only), genre. Anything you can't confirm without MusicBrainz (a missing
+track number, a year, a compilation's genre when you know too few of its tracks) is a question for the person,
+never a guess.
 
 Never ask the person to upload music files, and never claim that you changed files you can't reach.
 
