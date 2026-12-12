@@ -211,3 +211,16 @@ def test_cli_whole_flow_offline(tmp_path, need_ffmpeg):
     r = run("undo", "--apply")
     assert r.returncode == 0, r.stdout + r.stderr
     assert not [p for p in (tmp_path / "lib").rglob("*") if p.is_file()]
+
+
+def test_verify_accepts_localized_various_artists_without_state(tmp_path, need_ffmpeg):
+    """A library organized before the skill has no state file; its "Vários Artistas" may sit in several genres."""
+    from mcolib.verify import Checker
+    lib = tmp_path / "lib"
+    for genre in ("Samba", "Pop"):
+        f = make_audio(lib / genre / "Vários Artistas" / "Summer Hits" / "Demo Duo - 01 - Dawn.mp3", "mp3")
+        write_tags(f, title="Dawn", artist="Demo Duo", album_artist="Vários Artistas", album="Summer Hits",
+                   track="1", genre=genre)
+    checker = Checker(lib)
+    checker.run()
+    assert checker.items[14]["problems"] == []

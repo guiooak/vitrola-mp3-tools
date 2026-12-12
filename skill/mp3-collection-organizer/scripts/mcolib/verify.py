@@ -26,7 +26,10 @@ class Checker:
         self.plan = plan if plan and Path(plan.get("library", "")) == self.library else None
         state = read_json(self.library / STATE_FILE) or {}
         names = state.get("names") or (plan or {}).get("names") or {}
-        self.various = {normalize((names.get("fixed_names") or {}).get("various_artists") or "Various Artists")}
+        own = (names.get("fixed_names") or {}).get("various_artists")
+        # a library with no state file (organized before, or by hand) may use any locale's name
+        self.various = {normalize(own)} if own else \
+            {normalize(contract()["fixed_names"]["various_artists"][code]) for code in contract()["locales"]}
         self.items = {c["id"]: {"rule": c["rule"], "problems": []} for c in contract()["checklist"]}
         self.notes: list[str] = []
 
