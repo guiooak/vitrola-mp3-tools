@@ -18,3 +18,9 @@ All notable changes to this repository are listed here. The format follows
   - `prompt/PROMPT.md`, the whole skill in one file for chats without file access (generated).
 - README in three languages and usage guides (`docs/USAGE.en.md`, `docs/USAGE.pt-BR.md`, `docs/USAGE.es.md`).
 - Tests with synthetic audio only, repository checks (`tools/`) and CI.
+- An end-to-end test through the command line on a synthetic collection with all 12 formats, in copy mode and in
+  place, ending with an undo checked by hash.
+
+### Fixed
+- UTF-16 lyrics files were not recognized as lyrics (their time tags were searched in the raw bytes) and were left
+  out.

@@ -37,20 +37,21 @@ def decode_text(raw: bytes) -> str:
     return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
-_LRC_TIME = re.compile(rb"\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\]")
+_LRC_TIME = re.compile(r"\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\]")
 
 
 def lyrics_facts(path: Path) -> dict:
     raw = Path(path).read_bytes()
     enc = detect_text_encoding(raw)
-    return {"encoding": enc, "utf8_no_bom": enc == "utf-8", "synced": bool(_LRC_TIME.search(raw)),
-            "looks_like_lyrics": _looks_like_lyrics(raw)}
+    # decode first: in UTF-16 the time tags are not visible in the raw bytes
+    text = decode_text(raw)[:20000]
+    return {"encoding": enc, "utf8_no_bom": enc == "utf-8", "synced": bool(_LRC_TIME.search(text)),
+            "looks_like_lyrics": _looks_like_lyrics(text)}
 
 
-def _looks_like_lyrics(raw: bytes) -> bool:
-    text = decode_text(raw[:20000])
+def _looks_like_lyrics(text: str) -> bool:
     lines = [ln for ln in text.split("\n") if ln.strip()]
-    return len(lines) >= 2 or bool(_LRC_TIME.search(raw))
+    return len(lines) >= 2 or bool(_LRC_TIME.search(text))
 
 
 def describe_audio(path: Path, ext: str) -> dict:
