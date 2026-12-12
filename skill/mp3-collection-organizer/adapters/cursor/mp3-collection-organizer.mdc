@@ -1,0 +1,14 @@
+---
+description: Organize the person's own music files into a Vitrola Mp3 library (genre, artist, album, tags, covers, lyrics) with the Mp3 Collection Organizer skill
+globs:
+alwaysApply: false
+---
+
+# Mp3 Collection Organizer
+
+Use this rule when the person asks to organize, tag, rename, clean up or deduplicate their own music files.
+
+- Read `skill/mp3-collection-organizer/INSTRUCTIONS.md` and follow it exactly; read its `references/` when needed.
+- Run the scripts from that folder: `python scripts/mco.py <command> --work <work folder>`.
+- Talk to the person in their language. Simulate first; write only with `--apply`, after their explicit "yes".
+- Never download, search for or suggest a source for music, lyrics or images.

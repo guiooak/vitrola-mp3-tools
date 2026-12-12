@@ -30,7 +30,9 @@ def contract_path() -> Path:
     env = os.environ.get("MCO_CONTRACT")
     if env:
         return Path(env)
-    return REPO_DIR / "contract" / "contract.json"
+    # a copy next to the skill (installed alone, see INSTALL.md) wins over the repository's
+    local = SKILL_DIR / "contract" / "contract.json"
+    return local if local.exists() else REPO_DIR / "contract" / "contract.json"
 
 
 _CONTRACT: dict | None = None
