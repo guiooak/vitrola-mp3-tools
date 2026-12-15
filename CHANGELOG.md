@@ -6,6 +6,10 @@ All notable changes to this repository are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-14
+
+First release. Pins library contract 1.0.0.
+
 ### Added
 - **Library contract 1.0.0** (`contract/CONTRACT.md`, `contract/contract.json`): what a library must look like for
   the Vitrola Mp3 app to read all of it, format by format.
@@ -21,6 +25,5 @@ All notable changes to this repository are listed here. The format follows
 - An end-to-end test through the command line on a synthetic collection with all 12 formats, in copy mode and in
   place, ending with an undo checked by hash.
 
-### Fixed
-- UTF-16 lyrics files were not recognized as lyrics (their time tags were searched in the raw bytes) and were left
-  out.
+[Unreleased]: https://github.com/guiooak/vitrola-mp3-tools/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/guiooak/vitrola-mp3-tools/releases/tag/v1.0.0
